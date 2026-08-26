@@ -1,0 +1,350 @@
+<title>Сетлист Alexandrs1m</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0118;
+    --panel: #14082a;
+    --panel-2: #1c0e38;
+    --line: rgba(177,77,255,0.22);
+    --text: #f2ecff;
+    --text-dim: #b6a6dd;
+    --purple: #b14dff;
+    --blue: #4dd8ff;
+    --pink: #ff4dd2;
+    --amber: #ffb84d;
+  }
+  *{ box-sizing: border-box; }
+  html,body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:'Rubik', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body{
+    background-image:
+      radial-gradient(circle at 20% 0%, rgba(177,77,255,0.12), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(77,216,255,0.10), transparent 40%),
+      linear-gradient(rgba(177,77,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(77,216,255,0.05) 1px, transparent 1px);
+    background-size: auto, auto, 44px 44px, 44px 44px;
+    min-height:100vh;
+  }
+
+  .wrap{ max-width:1100px; margin:0 auto; padding:56px 24px 100px; }
+
+  header{ text-align:center; margin-bottom:48px; }
+  .kicker{
+    font-family:'Press Start 2P', monospace;
+    font-size:12px; letter-spacing:4px; color:var(--blue);
+    text-shadow:0 0 10px rgba(77,216,255,0.7);
+    margin-bottom:22px;
+  }
+  h1{
+    font-family:'Press Start 2P', monospace;
+    font-size:clamp(28px, 5vw, 46px);
+    letter-spacing:1px;
+    margin:0 0 18px;
+    text-wrap: balance;
+    text-shadow:0 0 14px rgba(177,77,255,0.85), 0 0 44px rgba(177,77,255,0.35);
+  }
+  header p{
+    color:var(--text-dim); font-size:17px; max-width:52ch; margin:0 auto;
+    line-height:1.6;
+  }
+  header p strong{ color:var(--text); font-weight:600; }
+
+  .search-row{
+    max-width:520px; margin:34px auto 0;
+    position:relative;
+  }
+  .search-row input{
+    width:100%; padding:14px 18px 14px 46px;
+    background:var(--panel); border:1px solid var(--line);
+    border-radius:12px; color:var(--text); font-size:15px;
+    font-family:'Rubik', sans-serif;
+    outline:none; transition:border-color .15s, box-shadow .15s;
+  }
+  .search-row input:focus{
+    border-color:var(--purple);
+    box-shadow:0 0 0 3px rgba(177,77,255,0.18);
+  }
+  .search-row input::placeholder{ color:var(--text-dim); opacity:0.75; }
+  .search-row svg{
+    position:absolute; left:16px; top:50%; transform:translateY(-50%);
+    width:18px; height:18px; stroke:var(--text-dim);
+  }
+
+  .legend{
+    display:flex; flex-wrap:wrap; gap:10px 18px; justify-content:center;
+    margin-top:22px;
+  }
+  .legend span{
+    font-size:12px; letter-spacing:.3px; color:var(--text-dim);
+    display:flex; align-items:center; gap:7px;
+  }
+  .dot{ width:9px; height:9px; border-radius:50%; display:inline-block; flex:none; }
+
+  .count{
+    text-align:center; color:var(--text-dim); font-size:13px;
+    margin:34px 0 18px; letter-spacing:.3px;
+  }
+
+  .board{ columns: 320px 2; column-gap:26px; }
+  .artist{
+    break-inside: avoid; background:var(--panel);
+    border:1px solid var(--line); border-radius:14px;
+    padding:18px 20px 8px; margin-bottom:22px;
+  }
+  .artist h2{
+    font-size:16px; margin:0 0 10px; color:var(--pink);
+    text-shadow:0 0 8px rgba(255,77,210,0.5);
+    letter-spacing:.2px;
+  }
+  .song{
+    display:flex; justify-content:space-between; align-items:baseline;
+    gap:14px; padding:8px 0; border-top:1px solid rgba(255,255,255,0.06);
+    font-size:15px;
+  }
+  .song:first-of-type{ border-top:none; }
+  .song .name{ color:var(--text); }
+  .song .note{
+    font-size:11.5px; color:var(--amber); opacity:.9; margin-left:8px;
+    white-space:nowrap;
+  }
+  .song .tag{
+    font-size:10.5px; letter-spacing:.5px; text-transform:uppercase;
+    white-space:nowrap; padding:3px 9px; border-radius:20px;
+    font-weight:600; flex:none;
+  }
+  .tag.energetic{ background:rgba(77,216,255,0.14); color:var(--blue); }
+  .tag.lyrical{ background:rgba(177,77,255,0.16); color:var(--purple); }
+  .tag.romantic{ background:rgba(255,77,210,0.14); color:var(--pink); }
+  .tag.powerful, .tag.military{ background:rgba(255,184,77,0.16); color:var(--amber); }
+  .tag.yard{ background:rgba(120,255,180,0.12); color:#7dffb4; }
+
+  .artist.hidden{ display:none; }
+  .song.hidden{ display:none; }
+
+  footer{
+    text-align:center; margin-top:64px; color:var(--text-dim);
+    font-family:'Press Start 2P', monospace; font-size:12px;
+    letter-spacing:2px;
+  }
+  footer a{ color:var(--purple); text-decoration:none; }
+
+  @media (max-width: 620px){
+    .board{ columns: 1; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="kicker">LIVE · GUITAR · VOCALS</div>
+    <h1>СЕТЛИСТ</h1>
+    <p>Пою и играю вживую на стриме. Если песня из списка — <strong>пиши в чат</strong>, скорее всего сыграю. Донат ускоряет очередь заявок 🎸</p>
+    <div class="search-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input id="q" type="text" placeholder="Найти песню или исполнителя…" autocomplete="off">
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--blue)"></i>энергичная</span>
+      <span><i class="dot" style="background:var(--purple)"></i>лирическая</span>
+      <span><i class="dot" style="background:var(--pink)"></i>романтичная</span>
+      <span><i class="dot" style="background:var(--amber)"></i>мощная / военная</span>
+      <span><i class="dot" style="background:#7dffb4"></i>дворовая</span>
+    </div>
+  </header>
+
+  <div class="count" id="count"></div>
+
+  <div class="board" id="board">
+
+    <div class="artist" data-artist="Макс Корж">
+      <h2>Макс Корж</h2>
+      <div class="song" data-name="небо поможет нам"><span class="name">Небо поможет нам</span><span class="tag energetic">энергичная</span></div>
+      <div class="song" data-name="жить в кайф"><span class="name">Жить в кайф</span><span class="tag energetic">энергичная</span></div>
+      <div class="song" data-name="малиновый закат"><span class="name">Малиновый закат</span><span class="tag lyrical">лирическая</span></div>
+      <div class="song" data-name="пьяный дождь"><span class="name">Пьяный дождь</span><span class="tag lyrical">лирическая</span></div>
+      <div class="song" data-name="слово пацана"><span class="name">Слово пацана</span><span class="tag energetic">энергичная</span></div>
+      <div class="song" data-name="жги сын"><span class="name">Жги, сын</span><span class="tag energetic">энергичная</span></div>
+      <div class="song" data-name="горы по колено"><span class="name">Горы по колено</span><span class="tag energetic">энергичная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Сплин">
+      <h2>Сплин</h2>
+      <div class="song" data-name="выхода нет"><span class="name">Выхода нет</span><span class="tag powerful">мощная</span></div>
+      <div class="song" data-name="мое сердце"><span class="name">Мое сердце</span><span class="tag energetic">энергичная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Наутилус Помпилиус">
+      <h2>Наутилус Помпилиус</h2>
+      <div class="song" data-name="дыхание"><span class="name">Дыхание</span><span class="tag lyrical">лирическая</span></div>
+      <div class="song" data-name="апостол андрей"><span class="name">Апостол Андрей</span><span class="tag yard">дворовая</span></div>
+    </div>
+
+    <div class="artist" data-artist="Гречка">
+      <h2>Гречка</h2>
+      <div class="song" data-name="люби меня люби"><span class="name">Люби меня люби</span><span class="tag romantic">романтичная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Звери">
+      <h2>Звери</h2>
+      <div class="song" data-name="все что тебя касается"><span class="name">Все, что тебя касается</span><span class="tag energetic">энергичная</span></div>
+      <div class="song" data-name="районы кварталы"><span class="name">Районы, кварталы</span><span class="tag energetic">энергичная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Папин Олимпос">
+      <h2>Папин Олимпос</h2>
+      <div class="song" data-name="темно-оранжевый закат"><span class="name">Темно-оранжевый закат</span><span class="tag lyrical">лирическая</span></div>
+      <div class="song" data-name="айсберг"><span class="name">Айсберг</span><span class="tag energetic">энергичная</span></div>
+      <div class="song" data-name="сегодня не пойду"><span class="name">Сегодня не пойду</span><span class="tag lyrical">лирическая</span></div>
+      <div class="song" data-name="день когда мы встретились"><span class="name">День, когда мы встретились</span><span class="tag romantic">романтичная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Нервы">
+      <h2>Нервы</h2>
+      <div class="song" data-name="самый дорогой человек"><span class="name">Самый дорогой человек</span><span class="tag lyrical">лирическая</span></div>
+      <div class="song" data-name="слишком влюблен"><span class="name">Слишком влюблен</span><span class="tag romantic">романтичная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Зарубежное">
+      <h2>Зарубежное</h2>
+      <div class="song" data-name="chris isaak wicked game"><span class="name">Chris Isaak — Wicked Game</span><span class="tag lyrical">лирическая</span></div>
+      <div class="song" data-name="elvis presley cant help falling in love"><span class="name">Elvis Presley — Can't Help Falling In Love</span><span class="tag lyrical">лирическая</span></div>
+      <div class="song" data-name="leonard cohen hallelujah"><span class="name">Leonard Cohen — Hallelujah<span class="note">из Шрека</span></span><span class="tag lyrical">лирическая</span></div>
+      <div class="song" data-name="else i need some sleep"><span class="name">Else — I Need Some Sleep<span class="note">из Шрека</span></span><span class="tag lyrical">лирическая</span></div>
+      <div class="song" data-name="the cranberries zombie"><span class="name">The Cranberries — Zombie</span><span class="tag powerful">мощная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Би-2">
+      <h2>Би-2</h2>
+      <div class="song" data-name="варвара"><span class="name">Варвара</span><span class="tag energetic">энергичная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Порнофильмы">
+      <h2>Порнофильмы</h2>
+      <div class="song" data-name="я так соскучился"><span class="name">Я так соскучился</span><span class="tag powerful">мощная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Трофимов">
+      <h2>Трофимов</h2>
+      <div class="song" data-name="город сочи"><span class="name">Город Сочи</span><span class="tag romantic">романтичная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Iowa">
+      <h2>Iowa</h2>
+      <div class="song" data-name="одно и то же"><span class="name">Одно и то же</span><span class="tag romantic">романтичная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Ахра">
+      <h2>Ахра</h2>
+      <div class="song" data-name="карие глаза"><span class="name">Карие глаза</span><span class="tag romantic">романтичная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Цой">
+      <h2>Цой</h2>
+      <div class="song" data-name="перемен"><span class="name">Перемен<span class="note">спою за 2к</span></span><span class="tag energetic">энергичная</span></div>
+      <div class="song" data-name="кукушка"><span class="name">Кукушка<span class="note">спою за 2к</span></span><span class="tag military">военная</span></div>
+      <div class="song" data-name="звезда по имени солнце"><span class="name">Звезда по имени Солнце<span class="note">спою за 2к</span></span><span class="tag military">военная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Жуки">
+      <h2>Жуки</h2>
+      <div class="song" data-name="батарейка"><span class="name">Батарейка</span><span class="tag lyrical">лирическая</span></div>
+    </div>
+
+    <div class="artist" data-artist="Градусы">
+      <h2>Градусы</h2>
+      <div class="song" data-name="режиссер"><span class="name">Режиссер</span><span class="tag energetic">энергичная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Чиж и Ко">
+      <h2>Чиж и Ко</h2>
+      <div class="song" data-name="о любви"><span class="name">О любви</span><span class="tag romantic">романтичная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Танцы минус">
+      <h2>Танцы минус</h2>
+      <div class="song" data-name="половинка"><span class="name">Половинка</span><span class="tag romantic">романтичная</span></div>
+      <div class="song" data-name="10 капель дождя"><span class="name">10 капель дождя</span><span class="tag romantic">романтичная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Бумбокс">
+      <h2>Бумбокс</h2>
+      <div class="song" data-name="вахтерам"><span class="name">Вахтерам</span><span class="tag yard">дворовая</span></div>
+    </div>
+
+    <div class="artist" data-artist="Баста">
+      <h2>Баста</h2>
+      <div class="song" data-name="сансара"><span class="name">Сансара</span><span class="tag lyrical">лирическая</span></div>
+    </div>
+
+    <div class="artist" data-artist="Муслим Магомаев">
+      <h2>Муслим Магомаев</h2>
+      <div class="song" data-name="луч солнца золотого"><span class="name">Луч солнца золотого</span><span class="tag lyrical">лирическая</span></div>
+      <div class="song" data-name="песня друзей бременские музыканты"><span class="name">Песня друзей (Бременские музыканты)</span><span class="tag energetic">энергичная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Ария">
+      <h2>Ария</h2>
+      <div class="song" data-name="потерянный рай"><span class="name">Потерянный рай</span><span class="tag lyrical">лирическая</span></div>
+    </div>
+
+    <div class="artist" data-artist="Авторские">
+      <h2>Авторские</h2>
+      <div class="song" data-name="любовь в огне"><span class="name">Любовь в огне</span><span class="tag lyrical">лирическая</span></div>
+      <div class="song" data-name="пара влюбленных"><span class="name">Пара влюбленных</span><span class="tag romantic">романтичная</span></div>
+      <div class="song" data-name="просто парень"><span class="name">Просто парень</span><span class="tag energetic">энергичная</span></div>
+    </div>
+
+    <div class="artist" data-artist="Разное">
+      <h2>Разное</h2>
+      <div class="song" data-name="было это не так уж и давно"><span class="name">Было это не так уж и давно</span><span class="tag yard">дворовая</span></div>
+      <div class="song" data-name="есенин заметался пожар голубой"><span class="name">Есенин — Заметался пожар голубой</span><span class="tag romantic">романтичная</span></div>
+      <div class="song" data-name="антон токарев седьмой лепесток"><span class="name">Антон Токарев — Седьмой лепесток</span><span class="tag powerful">мощная</span></div>
+      <div class="song" data-name="паранормальных история любви"><span class="name">ПараНормальных — История любви</span><span class="tag romantic">романтичная</span></div>
+      <div class="song" data-name="антон беляев лететь"><span class="name">Антон Беляев — Лететь</span><span class="tag energetic">энергичная</span></div>
+      <div class="song" data-name="свидание я и твой кот"><span class="name">Свидание — Я и твой кот</span><span class="tag romantic">романтичная</span></div>
+      <div class="song" data-name="парк культуры поезда"><span class="name">Парк Культуры — Поезда</span><span class="tag energetic">энергичная</span></div>
+      <div class="song" data-name="5nizza я солдат"><span class="name">5'nizza — Я солдат</span><span class="tag military">военная</span></div>
+      <div class="song" data-name="рожден знаешь"><span class="name">Рожден — Знаешь</span><span class="tag romantic">романтичная</span></div>
+      <div class="song" data-name="драгни кубики шоколада"><span class="name">Драгни — Кубики шоколада</span><span class="tag energetic">энергичная</span></div>
+      <div class="song" data-name="драгни пластинка"><span class="name">Драгни — Пластинка</span><span class="tag energetic">энергичная</span></div>
+      <div class="song" data-name="7б молодые ветра"><span class="name">7Б — Молодые ветра</span><span class="tag military">военная</span></div>
+      <div class="song" data-name="леприконсы хали гали"><span class="name">Леприконсы — Хали Гали</span><span class="tag energetic">энергичная</span></div>
+      <div class="song" data-name="hensy поболело и прошло"><span class="name">Hensy — Поболело и прошло</span><span class="tag energetic">энергичная</span></div>
+    </div>
+
+  </div>
+
+  <footer>@alexandrs1m</footer>
+</div>
+
+<script>
+  const input = document.getElementById('q');
+  const artists = Array.from(document.querySelectorAll('.artist'));
+  const countEl = document.getElementById('count');
+
+  function totalSongs(){
+    return artists.reduce((n, a) => n + a.querySelectorAll('.song').length, 0);
+  }
+  const TOTAL = totalSongs();
+  countEl.textContent = TOTAL + ' песен в репертуаре';
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let visible = 0;
+    artists.forEach(artist => {
+      const artistName = artist.dataset.artist.toLowerCase();
+      let anyVisible = false;
+      artist.querySelectorAll('.song').forEach(song => {
+        const match = !q || song.dataset.name.includes(q) || artistName.includes(q);
+        song.classList.toggle('hidden', !match);
+        if (match){ anyVisible = true; visible++; }
+      });
+      artist.classList.toggle('hidden', !anyVisible);
+    });
+    countEl.textContent = q ? (visible + ' из ' + TOTAL + ' песен') : (TOTAL + ' песен в репертуаре');
+  });
+</script>
